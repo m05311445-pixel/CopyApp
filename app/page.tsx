@@ -1,69 +1,38 @@
+"use client"
 import Image from "next/image";
+import { useState } from "react";
+import {useRouter} from "next/navigation"
 
 export default function Home() {
+  const [text, settext] = useState("bitTree.ee/")
+  const router = useRouter()
+  const createTree = () => {
+    router.push(`/generate?handle=${text}`)
+  }
+ 
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="w-full min-w-0 overflow-x-clip">
+      <section className="bg-[#1c8003] min-h-screen grid grid-cols-1 lg:min-h-[100vh] lg:grid-cols-2">
+        <div className="flex w-full min-w-0 flex-col justify-center items-center gap-4 px-5 pb-10 pt-24 sm:px-8 lg:ml-[10vw] lg:w-auto lg:min-w-[auto] lg:px-0 lg:py-0">
+          <p className="text-[#d8fe00] text-4xl sm:text-5xl lg:text-7xl font-bold">The link in bio that grows with you</p>
+          <p className="text-[#d8fe00] text-base sm:text-lg lg:text-xl">
+            Turn every click into sales, sign-ups and fans. Join 70M+ creators and entrepreneurs using Linktree to make every post count.
           </p>
+          <div className="flex w-full max-w-xl flex-col gap-3 px-1 sm:flex-row sm:items-center lg:w-auto lg:max-w-none lg:gap-1 lg:mr-32 lg:px-0">
+            <input value={text} onChange={(e) => settext(e.target.value)} className="w-full min-w-0 rounded-lg border border-[#0c0c0c] bg-white p-2 text-[#1c8003] placeholder:text-[#565656] focus:outline-green-800 focus:ring-1 focus:ring-[#145802] sm:flex-1 lg:w-auto lg:flex-initial" type="text" placeholder="enter your handle" />
+            <button onClick={() => createTree()} className="w-full whitespace-nowrap rounded-full bg-[#eb95b9] px-4 py-2 font-semibold text-[#135d02] transition duration-300 hover:bg-[#f073c2] sm:w-auto">Claim your Linktree</button>
+
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="flex w-full min-w-0 flex-col justify-center items-center gap-4 px-5 pb-10 sm:px-8 lg:mr-[10vw] lg:w-auto lg:min-w-[auto] lg:px-0 lg:py-0">
+          <Image className="w-full max-w-[500px] h-auto py-8 sm:py-12 lg:w-[500px] lg:py-16" src="/link.avif" alt="Hero Image" width={900} height={900} />
         </div>
-      </main>
-    </div>
+      </section>
+      <section className="bg-[#f96c64] min-h-screen px-4 py-10 sm:px-8 lg:px-0 lg:py-0">
+       <div className="flex flex-col justify-center items-center gap-4 py-16">
+        <img className="rounded-lg mr-0 lg:-mr-40" src="/images.jpg" width={200} height={200} alt="" />
+       </div>
+      </section>
+    </main>
   );
 }
